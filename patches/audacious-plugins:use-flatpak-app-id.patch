@@ -30,10 +30,27 @@ index 104c7820486f..af3e78292d18 100644
      notify_notification_set_hint (notification, "action-icons", g_variant_new_boolean (true));
      notify_notification_set_hint (notification, "resident", g_variant_new_boolean (resident));
 diff --git a/src/pipewire/pipewire.cc b/src/pipewire/pipewire.cc
-index 2ccfba22172f..0da889b1ce79 100644
+index 2ccfba22172f..0f15366fe48c 100644
 --- a/src/pipewire/pipewire.cc
 +++ b/src/pipewire/pipewire.cc
-@@ -470,8 +470,8 @@ struct pw_stream * PipeWireOutput::create_stream()
+@@ -374,7 +374,15 @@ bool PipeWireOutput::init_core()
+         return false;
+     }
+ 
+-    if (!(m_context = pw_context_new(pw_thread_loop_get_loop(m_loop), nullptr, 0)))
++    // Name the client too: GNOME Settings shows the client name, which
++    // otherwise defaults to the binary name ("audacious").
++    struct pw_properties * context_props =
++        pw_properties_new(PW_KEY_APP_NAME, _("Audacious"),
++                          PW_KEY_APP_ID, "org.atheme.audacious",
++                          PW_KEY_APP_ICON_NAME, "org.atheme.audacious",
++                          nullptr);
++
++    if (!(m_context = pw_context_new(pw_thread_loop_get_loop(m_loop), context_props, 0)))
+     {
+         AUDERR("PipeWireOutput: unable to create context\n");
+         return false;
+@@ -470,8 +478,8 @@ struct pw_stream * PipeWireOutput::create_stream()
          pw_properties_new(PW_KEY_MEDIA_TYPE, "Audio",
                            PW_KEY_MEDIA_CATEGORY, "Playback",
                            PW_KEY_MEDIA_ROLE, "Music",
