@@ -24,6 +24,10 @@ finish-args:
   - --system-talk-name=org.freedesktop.UDisks2
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.kde.StatusNotifierWatcher
+  # The notification portal drops non-square cover art, so send
+  # notifications directly to org.freedesktop.Notifications instead.
+  # See: https://github.com/flathub/org.atheme.audacious/issues/80
+  - --env=NOTIFY_IGNORE_PORTAL=1
 cleanup:
   - /include
   - /lib/cmake
