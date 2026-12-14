@@ -87,6 +87,9 @@ modules:
         config-opts:
           - --disable-static
           - --enable-shared
+          # Without SSL, HTTPS streams fail with "400 Bad Request".
+          # See: https://github.com/flathub/org.atheme.audacious/issues/51
+          - --with-ssl=openssl
         sources:
           - type: git
             url: https://github.com/notroj/neon.git
