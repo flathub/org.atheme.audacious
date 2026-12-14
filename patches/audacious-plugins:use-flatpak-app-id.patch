@@ -1,0 +1,74 @@
+The icon and desktop file are renamed to the app ID, so the host
+cannot resolve "audacious" (audio stream icon, MPRIS, notifications).
+
+See: https://github.com/flathub/org.atheme.audacious/issues/75
+
+diff --git a/src/mpris2/plugin.cc b/src/mpris2/plugin.cc
+index 5cfb115e0021..95e52ecc9cb3 100644
+--- a/src/mpris2/plugin.cc
++++ b/src/mpris2/plugin.cc
+@@ -420,7 +420,7 @@ bool MPRIS2Plugin::init ()
+     g_object_set (object_core,
+      "can-quit", (gboolean) true,
+      "can-raise", (gboolean) true,
+-     "desktop-entry", "audacious",
++     "desktop-entry", "org.atheme.audacious",
+      "identity", "Audacious",
+      "supported-uri-schemes", schemes.begin (),
+      "supported-mime-types", mimes.begin (),
+diff --git a/src/notify/osd.cc b/src/notify/osd.cc
+index 104c7820486f..af3e78292d18 100644
+--- a/src/notify/osd.cc
++++ b/src/notify/osd.cc
+@@ -54,7 +54,7 @@ static void osd_setup (NotifyNotification *notification)
+     bool resident = aud_get_bool ("notify", "resident");
+ 
+     notify_notification_set_hint (notification, "desktop-entry",
+-     g_variant_new_string ("audacious"));
++     g_variant_new_string ("org.atheme.audacious"));
+ 
+     notify_notification_set_hint (notification, "action-icons", g_variant_new_boolean (true));
+     notify_notification_set_hint (notification, "resident", g_variant_new_boolean (resident));
+diff --git a/src/pipewire/pipewire.cc b/src/pipewire/pipewire.cc
+index 2ccfba22172f..0da889b1ce79 100644
+--- a/src/pipewire/pipewire.cc
++++ b/src/pipewire/pipewire.cc
+@@ -470,8 +470,8 @@ struct pw_stream * PipeWireOutput::create_stream()
+         pw_properties_new(PW_KEY_MEDIA_TYPE, "Audio",
+                           PW_KEY_MEDIA_CATEGORY, "Playback",
+                           PW_KEY_MEDIA_ROLE, "Music",
+-                          PW_KEY_APP_ID, "audacious",
+-                          PW_KEY_APP_ICON_NAME, "audacious",
++                          PW_KEY_APP_ID, "org.atheme.audacious",
++                          PW_KEY_APP_ICON_NAME, "org.atheme.audacious",
+                           PW_KEY_APP_NAME, _("Audacious"),
+                           nullptr);
+ 
+diff --git a/src/pulse/pulse_audio.cc b/src/pulse/pulse_audio.cc
+index 6acfe4c6c118..797952896210 100644
+--- a/src/pulse/pulse_audio.cc
++++ b/src/pulse/pulse_audio.cc
+@@ -429,8 +429,8 @@ static bool create_context (aud::mutex::holder & lock)
+     }
+ 
+     pa_proplist * proplist = pa_proplist_new ();
+-    pa_proplist_sets (proplist, PA_PROP_APPLICATION_ID, "audacious");
+-    pa_proplist_sets (proplist, PA_PROP_APPLICATION_ICON_NAME, "audacious");
++    pa_proplist_sets (proplist, PA_PROP_APPLICATION_ID, "org.atheme.audacious");
++    pa_proplist_sets (proplist, PA_PROP_APPLICATION_ICON_NAME, "org.atheme.audacious");
+ 
+     context = pa_context_new_with_proplist (pa_mainloop_get_api (mainloop),
+      get_context_name (), proplist);
+diff --git a/src/sdlout/sdlout.cc b/src/sdlout/sdlout.cc
+index 8ecc7da9fa36..dc5b2f0fa677 100644
+--- a/src/sdlout/sdlout.cc
++++ b/src/sdlout/sdlout.cc
+@@ -108,7 +108,7 @@ bool SDLOutput::init ()
+ 
+ #if HAVE_LIBSDL3
+     SDL_SetHint (SDL_HINT_APP_NAME, _("Audacious"));
+-    SDL_SetHint (SDL_HINT_AUDIO_DEVICE_APP_ICON_NAME, "audacious");
++    SDL_SetHint (SDL_HINT_AUDIO_DEVICE_APP_ICON_NAME, "org.atheme.audacious");
+     SDL_SetHint (SDL_HINT_AUDIO_DEVICE_STREAM_NAME, _("Playback"));
+ 
+     if (! SDL_Init (SDL_INIT_AUDIO))

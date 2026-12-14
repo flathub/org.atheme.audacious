@@ -79,8 +79,9 @@ modules:
         commit: 419f26c28cdf430f4af2d9f659befcc3474aeae5
         x-checker-data:
           type: git
-          url: https://github.com/audacious-media-player/audacious-plugins.git
           tag-pattern: ^(audacious-plugins-[\d.]+)$
+      - type: patch
+        path: patches/audacious-plugins:use-flatpak-app-id.patch
 
     modules:
       - name: neon
@@ -107,8 +108,8 @@ modules:
         sources:
           - type: git
             url: https://github.com/lipnitsk/libcue
-            tag: v2.3.0
-            commit: cfb98a060fd79dbc3463d85f0f29c3c335dfa0ea
+            tag: v2.4.4
+            commit: f08d4ecfbe3c18f1478cae9f74e946731a963de6
             x-checker-data:
               type: json
               url: https://api.github.com/repos/lipnitsk/libcue/releases/latest
@@ -168,8 +169,8 @@ modules:
           - --without-portaudiocpp
         sources:
           - type: archive
-            url: https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.9+release.autotools.tar.gz
-            sha256: d7ce84fd05d686c4bcf66af40eae857afa371442db60eeda3f874bd6cf6fc318
+            url: https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.10+release.autotools.tar.gz
+            sha256: 976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2
             x-checker-data:
               type: anitya
               project-id: 141468
