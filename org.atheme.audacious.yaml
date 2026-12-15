@@ -49,6 +49,8 @@ modules:
     config-opts:
       - -D=buildstamp=Flathub package
       - -D=gtk=true
+    post-install:
+      - install -Dm644 ../audacious-symbolic.svg -t /app/share/icons/hicolor/scalable/apps
     sources:
       - type: git
         url: https://github.com/audacious-media-player/audacious.git
@@ -59,6 +61,8 @@ modules:
           type: git
           url: https://github.com/audacious-media-player/audacious.git
           tag-pattern: ^(audacious-[\d.]+)$
+      - type: file
+        path: audacious-symbolic.svg
 
   - name: audacious-plugins
     buildsystem: meson
